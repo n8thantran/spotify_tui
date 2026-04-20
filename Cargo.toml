@@ -1,6 +1,47 @@
 [package]
 name = "spotify_tui"
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
 
 [dependencies]
+# TUI
+ratatui = "0.29"
+crossterm = "0.28"
+
+# Spotify Web API
+rspotify = { version = "0.13", features = ["client-reqwest", "reqwest-rustls-tls"] }
+
+# Spotify streaming / local playback
+librespot = "0.8"
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# Error handling
+anyhow = "1"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# HTTP client (for fetching album art)
+reqwest = { version = "0.12", features = ["rustls-tls"], default-features = false }
+
+# Image processing (for album art as unicode half-blocks)
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+
+# Misc
+dirs = "6"
+open = "5"
+chrono = "0.4"
+unicode-width = "0.2"
+
+# Pin vergen to fix librespot-core build conflict (librespot-org/librespot#1681)
+[build-dependencies]
+vergen = "=9.0.6"
+vergen-lib = "=0.1.6"
